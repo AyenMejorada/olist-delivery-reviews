@@ -1,0 +1,14 @@
+# Data (downloaded from Kaggle, not committed)
+
+# Credentials
+kaggle.json
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+data/raw/
+data/cleaned/*.csv
+data/cleaned/*.db
+
+~$*
