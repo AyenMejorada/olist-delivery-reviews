@@ -44,7 +44,7 @@ I used the public [Brazilian E-Commerce Dataset by Olist](https://www.kaggle.com
 | 1. Cleaning (Python) | Converted the dates, set aside orders with no delivery date, and combined orders with reviews | Wrong or messy data leads to wrong answers |
 | 2. Analysis (Python) | Labeled each order as on time or late, then grouped late orders by length of delay | This turns thousands of rows into answers to the questions above |
 | 3. Checking (SQL) | Ran the same analysis again using database queries | Two methods giving the same result makes a mistake less likely |
-| 4. Summary (Excel) | Built a pivot table and formulas | Many teams work in spreadsheets, so they can check the numbers themselves |
+| 4. Summary (Excel) | Built PivotTables, lookups (XLOOKUP, VLOOKUP), formulas and data validation | Many teams work in spreadsheets, so they can check the numbers themselves |
 | 5. Dashboard (Tableau) | Turned the results into charts | A chart can be understood in seconds, even without a technical background |
 
 An order counts as **late** if it arrived after the expected date. Arriving on the expected date counts as on time.
@@ -71,6 +71,47 @@ Out of 96,476 delivered orders, 6,535 were late. That is **6.8%**, or about 7 in
 | 8 or more days late | 2,782 | 1.70 |
 
 The score is already down by 1 point within the first 3 days, and by more than 2 points at 4 to 7 days.
+
+## A closer look by location (Excel)
+
+### The business question
+Late orders got lower reviews. My next question: **do ratings also differ by where buyers live?**
+
+### Why it matters
+A team can’t check everything at once. Seeing where ratings are lower helps it decide **where to look first**.
+
+### What I did
+1. Took a random sample of 3,000 reviewed orders.
+2. Used XLOOKUP to add each buyer’s state and a product ID.
+3. Used VLOOKUP to add the product category and its English name.
+4. Added a rule that review scores must be from 1 to 5.
+5. Built a state dropdown that shows orders, average review and late rate.
+6. Used PivotTables to compare delay groups and states.
+
+### What I found
+
+| State | Orders | Average review (out of 5) |
+|---|---|---|
+| São Paulo (SP) | 1,281 | 4.27 |
+| Rio de Janeiro (RJ) | 389 | 3.99 |
+| Minas Gerais (MG) | 363 | 4.22 |
+| All sampled orders | 3,000 | 4.18 |
+
+- **São Paulo had the most orders**, about 43 in every 100.
+- **Rio de Janeiro was second in orders but rated below the overall average.**
+- Pernambuco (PE) was lowest among states with at least 50 orders (3.62), but it had only 52.
+
+### What problem this helps with
+It turns “reviews could be better” into a narrower question: **what is happening with orders in Rio de Janeiro?** It does not solve the problem yet, but it gives a team a place to start.
+
+### What I’d do next for Rio de Janeiro
+1. Compare its late rate with other states, using all orders.
+2. Compare on-time and late reviews within the state.
+3. Check which product categories are involved.
+4. Read the review comments to see what buyers complain about.
+5. If delays are a big factor, test clearer delivery dates and earlier delay updates, then compare results.
+
+Workbook: [`olist_lookup_practice.xlsx`](data/cleaned/olist_lookup_practice.xlsx)
 
 ## What I'd recommend
 
@@ -102,6 +143,9 @@ Delays can happen. Leaving people guessing doesn't have to. Late orders were a s
 - Orders without a delivery date were not included.
 - If an order had more than one review, I averaged the scores.
 - The data is historical (2016 to 2018), so it may not reflect current performance.
+- The location findings come from a 3,000-order sample, not all orders. They do not show why ratings differ.
+- For orders with several items, only the first matching product is used.
+- I added product categories but have not analyzed them yet.
 - I did not yet study why orders were late, such as location, seller, or product type.
 
 ## Next steps
