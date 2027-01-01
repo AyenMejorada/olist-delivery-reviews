@@ -1,8 +1,8 @@
-# Do Late Deliveries Lead to Lower Reviews?
+# Your Package Is Late. How Bad Can It Get?
 
-**One broken delivery promise, and a 4.29-star experience starts looking like 2.27.**
+**For more than 4 in 10 late orders, it meant arriving 8 or more days late. Their average review: 1.70 out of 5.**
 
-I analyzed online orders from Olist, a Brazilian e-commerce platform, to see what happens to reviews when packages arrive late.
+A look at online orders from Olist, a Brazilian e-commerce platform (2016 to 2018).
 
 **[Explore the interactive dashboard](https://public.tableau.com/views/OlistDeliveryDelaysvsReviews/Dashboard1)**
 
@@ -134,7 +134,11 @@ Track the late rate and review scores monthly. To test an idea, try it on some o
 
 ## Conclusion
 
-Delays can happen. Leaving people guessing doesn't have to. Late orders were a small share, but their reviews were far lower, so realistic dates and honest updates are a good place to start.
+**Your package is late. How bad can it get?**
+
+In this data, bad: orders 8 or more days late averaged just **1.70 out of 5**, compared with **4.29** for on-time orders. And these were not rare cases among late orders. They were 2,782 of the 6,382 late orders with a review.
+
+Delays can happen. Leaving people guessing doesn’t have to. Realistic dates and honest updates are a good place to start, and worth testing.
 
 ## Limitations
 
